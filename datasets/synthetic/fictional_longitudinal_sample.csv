@@ -1,0 +1,145 @@
+participant,channel,week,survey_index,activity,rest,regularity,journal_present,fictional_journal
+MH-0001,B,1,,3.333,7.071,0.049,1,This week felt tired and engaged. I reviewed my routine today.
+MH-0001,B,2,43.274,3.233,6.316,0.203,0,
+MH-0001,B,3,51.323,,,,1,My journal notes were scattered and busy. I made time for a reflection.
+MH-0001,B,4,55.368,5.285,7.096,0.706,0,
+MH-0001,B,5,51.003,,,,1,This week seemed uneven and scattered. I reviewed my routine today.
+MH-0001,B,6,39.86,,,,0,
+MH-0001,B,7,38.434,,,,0,
+MH-0001,B,8,,1.661,6.713,0.158,0,
+MH-0001,B,9,61.025,3.09,6.808,0.281,1,I described the week as tired and clear. I recorded several daily moments.
+MH-0001,B,10,38.979,,,,0,
+MH-0001,B,11,33.573,,,,1,My journal notes were tired and strained. I recorded several daily moments.
+MH-0001,B,12,24.093,,,,0,
+MH-0002,B,1,52.693,,,,1,This week seemed distracted and distracted. I recorded several daily moments.
+MH-0002,B,2,52.352,8.577,7.058,0.815,1,My journal notes were routine and mixed. I recorded several daily moments.
+MH-0002,B,3,57.857,7.187,7.886,0.363,1,I described the week as overloaded and calm. I considered my weekly pattern.
+MH-0002,B,4,56.732,,,,0,
+MH-0002,B,5,72.522,7.339,7.406,0.688,1,This week felt ordinary and typical. I recorded several daily moments.
+MH-0002,B,6,56.302,5.189,6.287,0.678,0,
+MH-0002,B,7,57.88,8.124,8.137,0.391,0,
+MH-0002,B,8,49.272,4.138,5.32,0.48,1,This week felt typical and routine. I considered my weekly pattern.
+MH-0002,B,9,41.887,0.5,5.391,0.329,1,This week seemed rushed and strained. I reviewed my routine today.
+MH-0002,B,10,35.854,6.9,6.663,0.58,1,My journal notes were scattered and uncertain. I made time for a reflection.
+MH-0002,B,11,,,,,1,My journal notes were mixed and usual. I made time for a reflection.
+MH-0002,B,12,64.056,6.908,8.059,0.559,1,This week felt engaged and tired. I made time for a reflection.
+MH-0003,B,1,,5.899,6.855,0.449,1,This week seemed distracted and uncertain. I reviewed my routine today.
+MH-0003,B,2,42.546,6.696,7.311,0.381,0,
+MH-0003,B,3,46.065,4.343,7.671,0.231,1,I described the week as distracted and clear. I considered my weekly pattern.
+MH-0003,B,4,55.157,8.823,6.946,0.418,1,This week seemed calm and tired. I made time for a reflection.
+MH-0003,B,5,61.266,8.301,7.731,0.422,1,My journal notes were varied and ordinary. I made time for a reflection.
+MH-0003,B,6,71.833,,,,1,I described the week as steady and busy. I made time for a reflection.
+MH-0003,B,7,57.913,7.628,7.171,0.871,1,This week felt mixed and usual. I made time for a reflection.
+MH-0003,B,8,,5.833,7.498,0.67,1,I described the week as quiet and varied. I made time for a reflection.
+MH-0003,B,9,38.633,,,,0,
+MH-0003,B,10,,4.24,5.671,0.57,0,
+MH-0003,B,11,42.293,5.244,6.224,0.606,0,
+MH-0003,B,12,43.534,6.644,5.79,0.123,0,
+MH-0004,B,1,52.355,,,,1,I described the week as distracted and uncertain. I reviewed my routine today.
+MH-0004,B,2,45.444,,,,1,This week felt uneven and scattered. I made time for a reflection.
+MH-0004,B,3,47.65,4.619,6.988,0.357,1,This week seemed rushed and scattered. I made time for a reflection.
+MH-0004,B,4,59.625,7.222,5.785,0.57,1,This week seemed routine and routine. I reviewed my routine today.
+MH-0004,B,5,46.206,8.517,6.481,0.393,1,This week felt strained and rushed. I recorded several daily moments.
+MH-0004,B,6,57.632,,,,0,
+MH-0004,B,7,,2.894,5.542,0.268,0,
+MH-0004,B,8,33.745,4.676,7.248,0.407,0,
+MH-0004,B,9,,6.114,6.217,0.138,0,
+MH-0004,B,10,,5.395,6.227,0.177,0,
+MH-0004,B,11,48.716,5.261,8.251,0.518,0,
+MH-0004,B,12,31.055,5.148,6.709,0.247,1,I described the week as scattered and scattered. I reviewed my routine today.
+MH-0005,B,1,,9.949,8.287,0.784,1,I described the week as balanced and engaged. I recorded several daily moments.
+MH-0005,B,2,98,8.185,7.683,0.952,1,This week seemed steady and bright. I considered my weekly pattern.
+MH-0005,B,3,81.427,7.045,7.807,0.639,0,
+MH-0005,B,4,68.717,,,,0,
+MH-0005,B,5,78.778,9.027,7.601,0.963,1,This week seemed bright and balanced. I recorded several daily moments.
+MH-0005,B,6,85.635,6.513,6.395,0.441,0,
+MH-0005,B,7,86.867,4.757,7.805,0.728,0,
+MH-0005,B,8,90.793,7.504,7.652,0.891,0,
+MH-0005,B,9,45.693,6.89,6.97,0.517,0,
+MH-0005,B,10,65.671,4.114,6.446,0.151,0,
+MH-0005,B,11,44.684,5.024,7.91,0.423,0,
+MH-0005,B,12,76.915,5.976,6.15,0.068,0,
+MH-0006,A,1,55.181,6.818,6.942,0.591,1,This week felt strained and rushed. I reviewed my routine today.
+MH-0006,A,2,73.608,7.014,7.006,0.734,1,This week felt quiet and varied. I reviewed my routine today.
+MH-0006,A,3,75.034,9.015,7.194,0.513,1,I described the week as balanced and hopeful. I considered my weekly pattern.
+MH-0006,A,4,62.902,8.877,8.445,0.834,1,I described the week as typical and uneven. I recorded several daily moments.
+MH-0006,A,5,59.345,9.735,8.574,0.908,1,This week seemed changing and ordinary. I recorded several daily moments.
+MH-0006,A,6,49.405,8.382,8.07,0.562,1,This week seemed typical and quiet. I reviewed my routine today.
+MH-0006,A,7,63.159,8.845,7.561,0.85,1,My journal notes were distracted and focused. I considered my weekly pattern.
+MH-0006,A,8,79.333,9.503,7.534,0.948,1,My journal notes were restless and restless. I made time for a reflection.
+MH-0006,A,9,52.718,9.959,7.65,0.887,1,This week felt uneven and distracted. I recorded several daily moments.
+MH-0006,A,10,50.652,8.188,6.187,0.653,1,This week seemed hopeful and engaged. I reviewed my routine today.
+MH-0006,A,11,68.537,6.933,7.912,0.755,1,This week seemed uneven and uneven. I considered my weekly pattern.
+MH-0006,A,12,73.071,7.615,7.617,0.805,1,This week seemed routine and mixed. I made time for a reflection.
+MH-0007,A,1,74.671,6.512,6.633,0.609,0,
+MH-0007,A,2,56.784,5.447,6.928,0.872,1,I described the week as clear and rested. I recorded several daily moments.
+MH-0007,A,3,62.832,6.213,6.837,0.408,1,This week felt focused and clear. I reviewed my routine today.
+MH-0007,A,4,45.171,5.321,5.828,0.475,1,This week felt changing and connected. I reviewed my routine today.
+MH-0007,A,5,,4.168,6.374,0.707,1,This week felt ordinary and ordinary. I considered my weekly pattern.
+MH-0007,A,6,45.561,4.19,6.676,0.143,1,My journal notes were ordinary and changing. I recorded several daily moments.
+MH-0007,A,7,22.455,4.098,6.145,0.323,0,
+MH-0007,A,8,25.559,0.5,6.546,0.054,1,My journal notes were distracted and steady. I recorded several daily moments.
+MH-0007,A,9,43.82,3.881,5.971,0.154,1,This week felt scattered and scattered. I made time for a reflection.
+MH-0007,A,10,24.53,4.368,5.927,0.264,1,This week seemed tired and focused. I considered my weekly pattern.
+MH-0007,A,11,54.419,5.191,6.605,0.184,0,
+MH-0007,A,12,71.943,4.907,6.741,0.261,0,
+MH-0008,B,1,43.006,3.188,6.387,0.191,0,
+MH-0008,B,2,46.813,6.144,7.145,0.688,0,
+MH-0008,B,3,46.599,4.764,6.247,0.271,0,
+MH-0008,B,4,52.182,5.227,7.04,0.526,1,My journal notes were tired and overloaded. I reviewed my routine today.
+MH-0008,B,5,60.178,4.534,7.746,0.641,0,
+MH-0008,B,6,53.981,,,,0,
+MH-0008,B,7,30.143,5.504,5.739,0.333,1,This week seemed tired and overloaded. I reviewed my routine today.
+MH-0008,B,8,19.124,5.1,6.367,0.16,0,
+MH-0008,B,9,5.486,4.52,4.898,0.063,0,
+MH-0008,B,10,,1.751,6.266,0.163,0,
+MH-0008,B,11,23.319,1.636,5.214,0.143,0,
+MH-0008,B,12,17.789,4.964,6.461,0.072,0,
+MH-0009,A,1,53.343,6.484,7.994,0.455,0,
+MH-0009,A,2,64.423,7.012,6.519,0.346,1,My journal notes were clear and scattered. I made time for a reflection.
+MH-0009,A,3,68.841,7.886,7.871,0.394,1,This week felt hopeful and balanced. I recorded several daily moments.
+MH-0009,A,4,64.776,9.264,7.486,0.926,1,This week seemed steady and steady. I reviewed my routine today.
+MH-0009,A,5,76.08,6.893,7.347,0.872,1,This week seemed connected and clear. I made time for a reflection.
+MH-0009,A,6,33.272,3.89,7.753,0.688,1,I described the week as hopeful and engaged. I considered my weekly pattern.
+MH-0009,A,7,50.61,3.957,7.124,0.295,0,
+MH-0009,A,8,34.952,5.319,6.466,0.289,0,
+MH-0009,A,9,43.969,6.063,6.931,0.721,0,
+MH-0009,A,10,60.399,5.913,7.587,0.463,0,
+MH-0009,A,11,76.678,7.057,7.269,0.419,0,
+MH-0009,A,12,62.608,9.37,8.599,0.641,1,This week seemed bright and connected. I reviewed my routine today.
+MH-0010,A,1,42.685,6.437,6.614,0.857,1,This week felt restless and clear. I recorded several daily moments.
+MH-0010,A,2,61.72,9.718,6.306,0.367,1,I described the week as clear and overloaded. I made time for a reflection.
+MH-0010,A,3,60.329,6.863,7.852,0.946,1,This week felt busy and tired. I recorded several daily moments.
+MH-0010,A,4,67.06,7.753,7.147,0.634,1,This week seemed varied and busy. I considered my weekly pattern.
+MH-0010,A,5,70.728,8.971,6.563,0.553,1,My journal notes were changing and ordinary. I made time for a reflection.
+MH-0010,A,6,44.682,6.082,7.572,0.412,1,This week felt scattered and clear. I recorded several daily moments.
+MH-0010,A,7,59.597,8.307,7.357,0.71,1,My journal notes were uncertain and strained. I reviewed my routine today.
+MH-0010,A,8,34.258,5.686,7.426,0.403,1,I described the week as varied and routine. I reviewed my routine today.
+MH-0010,A,9,56.482,8.543,7.099,0.216,1,This week seemed overloaded and distracted. I recorded several daily moments.
+MH-0010,A,10,62.305,10.439,7.148,0.73,1,My journal notes were routine and quiet. I made time for a reflection.
+MH-0010,A,11,62.886,9.883,6.892,0.601,1,I described the week as busy and bright. I made time for a reflection.
+MH-0010,A,12,67.209,8.181,7.041,0.348,1,This week seemed tired and strained. I recorded several daily moments.
+MH-0011,B,1,,5.012,6.951,0.189,0,
+MH-0011,B,2,,3.889,6.112,0.489,1,My journal notes were usual and routine. I reviewed my routine today.
+MH-0011,B,3,,2.926,7.978,0.285,0,
+MH-0011,B,4,90.572,4.863,6.709,0.269,0,
+MH-0011,B,5,58.251,3.515,7.826,0.554,0,
+MH-0011,B,6,62.133,5.867,6.729,0.797,0,
+MH-0011,B,7,64.074,5.818,8.033,0.221,0,
+MH-0011,B,8,50.965,5.783,7.094,0.512,1,This week felt clear and uneven. I considered my weekly pattern.
+MH-0011,B,9,64.506,4.464,6.739,0.669,1,This week seemed varied and typical. I considered my weekly pattern.
+MH-0011,B,10,35.314,,,,1,My journal notes were uncertain and rushed. I reviewed my routine today.
+MH-0011,B,11,,,,,0,
+MH-0011,B,12,49.629,8.529,7.139,0.26,1,I described the week as steady and bright. I made time for a reflection.
+MH-0012,A,1,69.782,8.045,6.773,0.413,1,My journal notes were routine and usual. I made time for a reflection.
+MH-0012,A,2,73.802,8.724,7.873,0.857,1,My journal notes were clear and steady. I recorded several daily moments.
+MH-0012,A,3,78.456,8.698,5.923,0.761,1,I described the week as calm and rested. I recorded several daily moments.
+MH-0012,A,4,62.17,6.806,6.764,0.285,0,
+MH-0012,A,5,54.245,5.431,6.542,0.731,1,This week felt typical and mixed. I reviewed my routine today.
+MH-0012,A,6,52.055,4.504,7.47,0.414,0,
+MH-0012,A,7,60.408,,,,1,I described the week as mixed and distracted. I recorded several daily moments.
+MH-0012,A,8,34.996,4.634,7.006,0.237,0,
+MH-0012,A,9,53.907,3.413,5.465,0.114,0,
+MH-0012,A,10,46.903,5.586,6.394,0.387,0,
+MH-0012,A,11,54.674,6.393,8.106,0.567,1,I described the week as uneven and distracted. I considered my weekly pattern.
+MH-0012,A,12,52.321,6.401,5.968,0.794,1,This week seemed varied and ordinary. I considered my weekly pattern.

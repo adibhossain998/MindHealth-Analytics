@@ -1,0 +1,6 @@
+Reconciled all 60 model metric rows using 4,320 exported held-out probability records, tie-aware AUC, F1, calibration, prediction sets and confidence filter.
+Reconciled 120 synthetic-channel metric rows.
+Confirmed all 20 participant assignments disjoint and exhaustive; held-out IDs match every model.
+Confirmed 80 ablation records; combined models reconcile exactly.
+Confirmed 300 scenario records and 294 feasible comparison cases.
+Verified aggregate summary and current standalone HTML/source SHA-256 manifest.

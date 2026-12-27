@@ -1,0 +1,27 @@
+Computed 101 standard checkin
+Computed 101 standard journal
+Computed 101 shifted checkin
+Computed 101 shifted journal
+Computed 202 standard checkin
+Computed 202 standard journal
+Computed 202 shifted checkin
+Computed 202 shifted journal
+Computed 303 standard checkin
+Computed 303 standard journal
+Computed 303 shifted checkin
+Computed 303 shifted journal
+Computed 404 standard checkin
+Computed 404 standard journal
+Computed 404 shifted checkin
+Computed 404 shifted journal
+Computed 505 standard checkin
+Computed 505 standard journal
+Computed 505 shifted checkin
+Computed 505 shifted journal
+{
+  "modelRuns": 60,
+  "heldOutPredictions": 4320,
+  "ablationRuns": 80,
+  "scenarioCases": 300,
+  "feasibleScenarioCases": 294
+}

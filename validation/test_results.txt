@@ -1,0 +1,42 @@
+✔ deterministic synthetic cohort (12.761378ms)
+✔ seed changes records (4.715374ms)
+✔ profile changes generated observations (5.720746ms)
+✔ unique fictional participant identifiers (0.264128ms)
+✔ twelve generated weeks per participant (0.475695ms)
+✔ generator boundaries enforced (0.302676ms)
+✔ lexicon matching and normalization (0.17282ms)
+✔ empty journal receives neutral features (0.140532ms)
+✔ unknown tokens contribute zero lexicon balance (0.116686ms)
+✔ feature vector conforms to declared bounds (1.311192ms)
+✔ participant groups disjoint and exhaustive (0.196917ms)
+✔ partition sizes follow fixed participant split (0.27916ms)
+✔ training windows predate calibration evaluation weeks (0.111938ms)
+✔ all observations precede target week (0.284408ms)
+✔ future outcome not part of input feature computation (0.568445ms)
+✔ journal label is the next week participation (0.341273ms)
+✔ every fitted probability finite and within bounds (0.286731ms)
+✔ all calibration temperatures from fixed grid (0.077036ms)
+✔ conformal set threshold agrees with rank (0.410878ms)
+✔ prediction set labels reconcile (0.375735ms)
+✔ known perfect predictions have perfect F1 and AUC (0.150105ms)
+✔ tie-corrected AUC gives one half (0.061702ms)
+✔ AUC for single-class is undefined by convention (0.03985ms)
+✔ confusion matrices and groups reconcile (0.190546ms)
+✔ confidence filter denominator matches evaluated count (0.100371ms)
+✔ modality ablations preserve held-out count (0.050075ms)
+✔ group Shapley additivity (67.007932ms)
+✔ scenario changes only the selected channel bundle (65.734722ms)
+✔ proximity comparison attains minimum distance among reported pair (27.806791ms)
+✔ identical seeds reproduce held-out summaries (124.095116ms)
+✔ export contains finite metrics, split counts and predictions (0.578961ms)
+✔ maximum cohort runs for both research tasks (1080.762944ms)
+✔ unknown module gives explicit input validation (0.493662ms)
+✔ offline UI traverses modules, six views and exports (662.115778ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1999.273381

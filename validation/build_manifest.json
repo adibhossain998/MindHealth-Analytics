@@ -1,0 +1,15 @@
+{
+  "project": "MindHealth Analytics",
+  "release": "browser-release",
+  "artifact": "dist/MindHealthAnalytics.html",
+  "sha256": "a8f0e25523506a8fafc5a7fbe361fbf72ae32f9a8266aac32addc011b3b8a86b",
+  "bytes": 65761,
+  "source_files": {
+    "index.html": "3f6518a2aa64519048b6ed95a03b6de9fd50e0633c74116d842a1b29bf6b1efc",
+    "style.css": "55c79f33f58deb1859b93b6c457279b663d4c9898d353ae79bd025da5201eb4d",
+    "engine.js": "fd2f7c12df60cb45f8e0a3972993d6ac4bd43e1cafdc21e5d7d3c184819c2f68",
+    "benchmark_results.js": "ae14632a11d096aefd659d2b60d25bb3c001855886b6a35aaa8b788cafae5dea",
+    "app.js": "50e12dc1cf4c407631df5f16f333309ce47c7195ab5710240f64bbe4a903a057"
+  },
+  "build_method": "Deterministic offline concatenation; Python 3 standard library."
+}

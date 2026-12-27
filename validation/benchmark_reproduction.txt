@@ -1,0 +1,10 @@
+validation/model_runs.csv: OK
+validation/heldout_predictions.csv: OK
+validation/modality_ablation.csv: OK
+validation/channel_audit.csv: OK
+validation/scenario_comparisons.csv: OK
+validation/participant_splits.csv: OK
+validation/research_summary.json: OK
+src/benchmark_results.js: OK
+datasets/synthetic/fictional_longitudinal_sample.csv: OK
+datasets/synthetic/sample_manifest.json: OK

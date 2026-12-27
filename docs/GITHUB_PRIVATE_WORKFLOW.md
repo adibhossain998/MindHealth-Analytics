@@ -1,0 +1,2 @@
+# GitHub private-first workflow
+Use the top-level REPOSITORY_UPLOAD_NOTES.md. A private repository permits source inspection and rights review before external publication. Create the public release only after you have checked the app and established distribution permissions. Keep private registration and immigration material outside GitHub. Once ready, deposit an immutable source snapshot and matching browser asset in Zenodo and add the resulting DOI to the repository. The first project's identifier belongs to that project only.

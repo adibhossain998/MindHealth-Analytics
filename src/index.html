@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="MindHealth Analytics research studio for fictional longitudinal behavioral signals and explainable analytics.">
+<title>MindHealth Analytics | Research Studio</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script>
+<script defer src="benchmark_results.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar" aria-label="Research navigation">
+ <div class="brand"><div class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div><b>MindHealth</b> Analytics<small>RESEARCH STUDIO</small></div></div>
+ <div class="sideheading">Research modules</div>
+ <button class="module active" data-task="checkin"><span class="moduleicon" aria-hidden="true">◈</span><span>Check-in patterns<small>Longitudinal forecasting</small></span></button>
+ <button class="module" data-task="journal"><span class="moduleicon" aria-hidden="true">✳</span><span>Journal engagement<small>Participation forecasting</small></span></button>
+ <div class="sideheading section">Workspace</div>
+ <button class="nav active" data-tab="overview"><span aria-hidden="true">▦</span> Experiment overview</button>
+ <button class="nav" data-tab="longitudinal"><span aria-hidden="true">∿</span> Longitudinal lab</button>
+ <button class="nav" data-tab="explain"><span aria-hidden="true">◇</span> Explanation lab</button>
+ <button class="nav" data-tab="audit"><span aria-hidden="true">≋</span> Reliability &amp; audit</button>
+ <button class="nav" data-tab="benchmark"><span aria-hidden="true">◫</span> Research benchmark</button>
+ <button class="nav" data-tab="methods"><span aria-hidden="true">▤</span> Methods &amp; evidence</button>
+ <div class="sidefoot"><span class="statusdot"></span><div><b>Local research workspace</b><small>Offline · Synthetic cohorts</small></div></div>
+</aside>
+<main>
+<header class="topbar"><div class="breadcrumb">Research studio <span>/</span> <b id="crumb">Experiment overview</b></div><span class="tag"><i class="statusdot"></i> Fictional research data</span></header>
+<div class="content">
+<div class="notice"><b>Research and education.</b> Explore entirely fictional survey, journal and wearable observations. Analysis explores simulated outcomes; clinical questions belong with qualified healthcare professionals.</div>
+<section class="heading"><div><div class="eyebrow" id="task-type">Longitudinal behavioral research</div><h1 id="title">Longitudinal check-in forecast</h1><p id="description">Explore next-week simulated check-in patterns through multimodal signals.</p></div><div class="export-actions"><button class="button secondary" id="export" disabled>↓ Export JSON</button><button class="button secondary" id="export-csv" disabled>↓ Export CSV</button></div></section>
+<form class="toolbar" id="experiment-form">
+ <div class="field seed"><label for="seed">Random seed</label><input id="seed" type="number" min="0" max="100000" step="1" value="42" required></div>
+ <div class="field"><label for="cohort">Fictional cohort</label><select id="cohort"><option value="180">180 participants</option><option value="360" selected>360 participants</option><option value="720">720 participants</option></select></div>
+ <div class="field"><label for="profile">Signal profile</label><select id="profile"><option value="standard">Standard channels</option><option value="shifted">Shifted channels</option></select></div>
+ <div class="field model"><label for="model">Model in focus</label><select id="model"><option value="rf">Random forest</option><option value="lr">Logistic regression</option><option value="et">Extra trees</option></select></div>
+ <button class="button primary" id="run" type="submit">Run experiment <span>→</span></button>
+</form>
+<div id="live-status" class="live-status" role="status">Preparing the research engine…</div>
+<div id="panel" aria-live="polite"></div>
+<footer>MindHealth Analytics · Simulation-based behavioral research and education · Local processing</footer>
+</div>
+</main>
+</div>
+</body>
+</html>

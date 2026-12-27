@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="MindHealth Analytics research studio for fictional longitudinal behavioral signals and explainable analytics.">
+<title>MindHealth Analytics | Research Studio</title>
+<style>
+:root{--bg:#f3f5f6;--paper:#fff;--ink:#152c35;--muted:#5f737d;--line:#dce6e7;--teal:#087d79;--teal-deep:#05575c;--pale:#e3f4f0;--nav:#132f39;--aqua:#80d9c8;--purple:#7069b1;--blue:#4e83ad;--amber:#a06d29;--shadow:0 4px 16px #14344008}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+button,input,select{font:inherit}
+button,a,input,select{outline-offset:3px}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.5}
+a{color:var(--teal-deep)}
+.shell{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr)}
+.sidebar{position:sticky;top:0;height:100vh;background:var(--nav);color:#d2e1e4;padding:25px 16px;display:flex;flex-direction:column;gap:7px;overflow:auto}
+.brand{display:flex;gap:11px;align-items:center;padding:0 6px 29px;color:white;font-size:18px;letter-spacing:-.6px;line-height:1.1;white-space:nowrap}
+.brand b{font-weight:750}
+.brand small{display:block;font-size:10px;font-weight:700;letter-spacing:2px;color:#91b6bc;margin-top:8px}
+.brandmark{display:grid;grid-template-columns:repeat(2,16px);gap:4px;transform:rotate(-12deg);flex-shrink:0;padding:2px}
+.brandmark i{width:16px;height:16px;border-radius:50%;background:#6dd8c3}
+.brandmark i:nth-child(2){background:#458e91}.brandmark i:nth-child(3){background:#7d87c0}.brandmark i:nth-child(4){background:#e6f5f3}
+.sideheading{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#92adb4;font-weight:750;padding:8px 10px 4px}
+.sideheading.section{margin-top:23px}
+.module,.nav{color:#cadde1;text-align:left;width:100%;border:1px solid transparent;background:transparent;border-radius:12px;display:flex;gap:12px;align-items:center;padding:12px 11px;font-weight:660;line-height:1.3}
+.module{min-height:58px}
+.module small{display:block;color:#9cb9bf;font-weight:400;font-size:12px;margin-top:5px}
+.moduleicon,.nav>span{width:23px;display:inline-flex;justify-content:center;font-size:20px;color:#8ac5c6;flex-shrink:0;font-weight:400}
+.module.active{background:#275058;border-color:#3a6169;color:#fff}
+.module:hover,.nav:hover{background:#23454e}.nav.active{background:#204750;color:#9fe5db}
+.sidefoot{margin-top:auto;border-top:1px solid #31515a;padding:19px 6px 4px;display:flex;align-items:center;gap:9px;font-size:12px}
+.sidefoot small{display:block;color:#a0bcc0;font-size:11px;margin-top:3px}
+.statusdot{display:inline-block;flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:#40b49c;box-shadow:0 0 0 5px #6ccdb626}
+main{min-width:0}
+.topbar{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;background:white;border-bottom:1px solid var(--line);gap:12px}
+.breadcrumb{color:var(--muted);font-size:14px}.breadcrumb span{margin:0 8px;color:#a7b8bd}.breadcrumb b{color:var(--ink)}
+.tag{white-space:nowrap;color:var(--teal-deep);background:var(--pale);border-radius:30px;padding:8px 12px;font-weight:700;font-size:12px;display:flex;align-items:center;gap:9px}
+.content{max-width:1540px;margin:auto;padding:25px 32px 20px}
+.notice{border:1px solid #c9dfdc;background:#edf8f4;color:#285d5a;border-radius:12px;padding:13px 16px;margin-bottom:28px;font-size:13px}
+.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.eyebrow{text-transform:uppercase;letter-spacing:1.7px;color:var(--teal);font-size:11px;font-weight:800;margin-bottom:7px}
+h1{margin:0;font-size:36px;font-weight:760;letter-spacing:-1.5px;line-height:1.16;color:#173c40}
+.heading p{margin:8px 0 0;color:var(--muted);font-size:14px}
+.export-actions{display:flex;gap:9px;flex:0 0 auto}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:43px;border:1px solid transparent;border-radius:9px;padding:0 15px;font-weight:700;white-space:nowrap;font-size:14px}
+.button.secondary{background:white;border-color:#cbdcdd;color:var(--teal-deep)}.button.secondary:hover{background:#eaf5f1}
+.button.primary{color:white;background:var(--teal);box-shadow:0 2px 8px #087d7920;}.button.primary:hover{background:#076e69}
+.toolbar{background:white;border:1px solid var(--line);border-radius:14px;padding:17px;display:grid;grid-template-columns:minmax(75px,.66fr) minmax(130px,1fr) minmax(135px,1fr) minmax(140px,1.15fr) auto;gap:13px;align-items:end;box-shadow:var(--shadow)}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.field input,.field select,.case-control{width:100%;height:43px;border-radius:9px;border:1px solid #d0dfe0;background:#fbfdfd;color:var(--ink);padding:0 11px;min-width:0}
+.live-status{font-size:12.5px;color:var(--muted);margin:12px 2px 13px;min-height:20px}
+.grid{display:grid;gap:15px;margin-bottom:15px}
+.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+.two{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:14px;padding:20px;min-width:0}
+.card h2{font-size:17px;color:#1e454a;margin:0 0 4px;letter-spacing:-.2px}
+.card h3{font-size:15px;color:#204750;margin:0 0 5px}
+.card p{margin:5px 0 12px;color:var(--muted);font-size:13px}
+.card .metric-label{font-size:12px;font-weight:700;color:#5f737d}
+.metric-value{font-size:30px;font-variant-numeric:tabular-nums;letter-spacing:-1px;color:#16484b;font-weight:800;margin:6px 0;line-height:1.2}
+.metric-foot{font-size:11px;color:var(--muted)}
+.metric-inline{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.section-title{font-size:18px;margin:22px 0 10px;color:#23474c}
+.table-wrap{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap;font-size:12px}
+th,td{padding:10px 9px;border-bottom:1px solid #e6eeef;vertical-align:middle}
+th{font-size:10.5px;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);font-weight:750;background:#f6f9f9}
+tbody tr:last-child td{border-bottom:0}
+tr.focus{background:#edf8f5}
+.numeric{text-align:right;font-variant-numeric:tabular-nums}
+.badge{display:inline-flex;align-items:center;gap:5px;border-radius:30px;background:#e7f5f1;color:#09645c;font-size:11px;font-weight:700;padding:4px 9px;white-space:nowrap}
+.legend{display:flex;gap:15px;flex-wrap:wrap;margin-top:8px;font-size:11px;color:var(--muted)}
+.legend b{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.chart{position:relative;display:grid;gap:7px;margin:16px 0 6px}
+.chart canvas{width:100%;height:190px;display:block;border-radius:6px}
+.chart-small canvas{height:160px}
+.barlist{display:grid;gap:12px;margin:16px 0 6px}
+.baritem{display:grid;grid-template-columns:minmax(95px,1.2fr) minmax(100px,2fr) 58px;align-items:center;gap:10px;font-size:12px}
+.track{height:9px;border-radius:7px;background:#edf2f3;overflow:hidden}
+.fill{height:100%;border-radius:7px;background:var(--teal)}
+.fill.blue{background:var(--blue)}.fill.purple{background:var(--purple)}.fill.amber{background:#c99c5a}
+.value{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.casebar{display:flex;justify-content:space-between;gap:15px;align-items:end;flex-wrap:wrap;margin-bottom:15px}.casebar .field{min-width:190px;max-width:320px;flex:1}
+.signal{border-radius:10px;border:1px solid #e2ebec;background:#f7faf9;padding:12px 13px;margin:10px 0;font-size:13px;line-height:1.5}
+.signal .caption{display:block;font-size:10px;text-transform:uppercase;font-weight:750;letter-spacing:.8px;color:var(--muted);margin-bottom:4px}
+.chipstrip{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.chip{border:1px solid var(--line);border-radius:9px;padding:9px 12px;min-width:105px;background:#fafdfc;font-size:12px;color:var(--muted)}
+.chip b{display:block;font-size:17px;color:#214950;margin-top:2px}
+.attrib{display:grid;grid-template-columns:90px minmax(0,1fr) 70px;gap:10px;align-items:center;margin:11px 0;font-size:12px}.attr-track{position:relative;height:13px;border-radius:7px;background:#edf2f3;overflow:hidden}.attr-track:after{content:"";position:absolute;height:100%;left:50%;width:1px;background:#9aadad}.attr-track i{position:absolute;height:100%;border-radius:5px}
+.smalltext{font-size:11px;color:var(--muted)}
+.notice-inline{padding:12px;background:#edf8f5;border-radius:10px;color:#325f5f;margin-top:14px;font-size:12px}
+.method-list{padding-left:18px;font-size:13px;color:#45626b;line-height:1.7}.method-list li{margin:6px 0}
+.source-list{list-style:none;margin:10px 0;padding:0}.source-list li{padding:13px 0;border-bottom:1px solid var(--line)}.source-list li:last-child{border-bottom:0}
+footer{color:#798b91;padding:15px 0 6px;font-size:11px;border-top:1px solid var(--line);margin-top:16px}
+@media(max-width:1180px){.shell{grid-template-columns:228px minmax(0,1fr)}.content{padding:23px}.topbar{padding:0 23px}h1{font-size:32px}.toolbar{gap:8px;padding:13px}.button{padding:0 11px}.metrics .card{padding:16px}.metric-value{font-size:27px}}
+@media(max-width:960px){.shell{grid-template-columns:194px minmax(0,1fr)}.sidebar{padding:20px 10px}.brand{font-size:15px;gap:6px}.brandmark{grid-template-columns:repeat(2,13px)}.brandmark i{width:13px;height:13px}.toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar .primary{grid-column:span 2}.heading{align-items:flex-start;flex-direction:column}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.three{grid-template-columns:1fr}.content{padding:18px}.topbar{padding:0 18px}}
+@media(max-width:620px){.shell{display:block}.sidebar{position:static;height:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:12px}.brand{grid-column:1/-1;padding:2px 6px 11px}.sideheading{grid-column:1/-1;padding:4px 7px}.sideheading.section{margin-top:8px}.module,.nav{padding:8px;font-size:12px;gap:7px}.module small{font-size:10px}.sidefoot{display:none}.topbar{height:57px}.breadcrumb{font-size:11px}.tag{font-size:10px;padding:5px 7px}.content{padding:14px}h1{font-size:28px}.heading p{font-size:13px}.notice{margin-bottom:18px}.card{padding:15px}.baritem{grid-template-columns:90px minmax(60px,1fr) 44px}.metric-value{font-size:22px}.toolbar{gap:9px}.export-actions{flex-wrap:wrap}}
+
+</style>
+
+
+
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar" aria-label="Research navigation">
+ <div class="brand"><div class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div><b>MindHealth</b> Analytics<small>RESEARCH STUDIO</small></div></div>
+ <div class="sideheading">Research modules</div>
+ <button class="module active" data-task="checkin"><span class="moduleicon" aria-hidden="true">◈</span><span>Check-in patterns<small>Longitudinal forecasting</small></span></button>
+ <button class="module" data-task="journal"><span class="moduleicon" aria-hidden="true">✳</span><span>Journal engagement<small>Participation forecasting</small></span></button>
+ <div class="sideheading section">Workspace</div>
+ <button class="nav active" data-tab="overview"><span aria-hidden="true">▦</span> Experiment overview</button>
+ <button class="nav" data-tab="longitudinal"><span aria-hidden="true">∿</span> Longitudinal lab</button>
+ <button class="nav" data-tab="explain"><span aria-hidden="true">◇</span> Explanation lab</button>
+ <button class="nav" data-tab="audit"><span aria-hidden="true">≋</span> Reliability &amp; audit</button>
+ <button class="nav" data-tab="benchmark"><span aria-hidden="true">◫</span> Research benchmark</button>
+ <button class="nav" data-tab="methods"><span aria-hidden="true">▤</span> Methods &amp; evidence</button>
+ <div class="sidefoot"><span class="statusdot"></span><div><b>Local research workspace</b><small>Offline · Synthetic cohorts</small></div></div>
+</aside>
+<main>
+<header class="topbar"><div class="breadcrumb">Research studio <span>/</span> <b id="crumb">Experiment overview</b></div><span class="tag"><i class="statusdot"></i> Fictional research data</span></header>
+<div class="content">
+<div class="notice"><b>Research and education.</b> Explore entirely fictional survey, journal and wearable observations. Analysis explores simulated outcomes; clinical questions belong with qualified healthcare professionals.</div>
+<section class="heading"><div><div class="eyebrow" id="task-type">Longitudinal behavioral research</div><h1 id="title">Longitudinal check-in forecast</h1><p id="description">Explore next-week simulated check-in patterns through multimodal signals.</p></div><div class="export-actions"><button class="button secondary" id="export" disabled>↓ Export JSON</button><button class="button secondary" id="export-csv" disabled>↓ Export CSV</button></div></section>
+<form class="toolbar" id="experiment-form">
+ <div class="field seed"><label for="seed">Random seed</label><input id="seed" type="number" min="0" max="100000" step="1" value="42" required></div>
+ <div class="field"><label for="cohort">Fictional cohort</label><select id="cohort"><option value="180">180 participants</option><option value="360" selected>360 participants</option><option value="720">720 participants</option></select></div>
+ <div class="field"><label for="profile">Signal profile</label><select id="profile"><option value="standard">Standard channels</option><option value="shifted">Shifted channels</option></select></div>
+ <div class="field model"><label for="model">Model in focus</label><select id="model"><option value="rf">Random forest</option><option value="lr">Logistic regression</option><option value="et">Extra trees</option></select></div>
+ <button class="button primary" id="run" type="submit">Run experiment <span>→</span></button>
+</form>
+<div id="live-status" class="live-status" role="status">Preparing the research engine…</div>
+<div id="panel" aria-live="polite"></div>
+<footer>MindHealth Analytics · Simulation-based behavioral research and education · Local processing</footer>
+</div>
+</main>
+</div>
+<script>
+/* MindHealth Analytics — offline synthetic longitudinal analytics research engine. */
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.MindHealthEngine=api;})(typeof globalThis!=='undefined'?globalThis:this,function(){
+'use strict';
+const VERSION='browser-release', MODELS={lr:'Logistic regression',rf:'Random forest',et:'Extra trees'};
+const TASKS={checkin:{name:'Longitudinal check-in forecast',target:'Next-week simulated index ≥ 60',labels:['Index below 60','Index at least 60']},journal:{name:'Journal participation forecast',target:'Next-week simulated journal entry',labels:['Entry absent','Entry present']}};
+const FEATURES=[
+ {name:'Check-in mean',group:'Survey',unit:'index',lo:0,hi:100},{name:'Check-in change',group:'Survey',unit:'points',lo:-100,hi:100},{name:'Check-in variability',group:'Survey',unit:'points',lo:0,hi:50},{name:'Survey availability',group:'Survey',unit:'ratio',lo:0,hi:1},
+ {name:'Activity mean',group:'Wearable',unit:'units',lo:0,hi:14},{name:'Rest mean',group:'Wearable',unit:'hours',lo:3,hi:11},{name:'Routine regularity',group:'Wearable',unit:'ratio',lo:0,hi:1},{name:'Wearable availability',group:'Wearable',unit:'ratio',lo:0,hi:1},
+ {name:'Journal lexicon balance',group:'Journal',unit:'score',lo:-1,hi:1},{name:'Journal balance change',group:'Journal',unit:'score',lo:-2,hi:2},{name:'Journal participation',group:'Journal',unit:'ratio',lo:0,hi:1},{name:'Journal word count',group:'Journal',unit:'words',lo:0,hi:40}];
+const GROUPS=['Survey','Wearable','Journal'], masks={combined:FEATURES.map((_,i)=>i),survey:[0,1,2,3],wearable:[4,5,6,7],journal:[8,9,10,11]};
+const POS=['calm','focused','connected','steady','bright','rested','engaged','balanced','hopeful','clear'];
+const CHALLENGE=['busy','distracted','rushed','tired','uneven','scattered','uncertain','strained','restless','overloaded'];
+const mid=['ordinary','routine','varied','quiet','usual','mixed','changing','typical'];
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0,sd=a=>Math.sqrt(avg(a.map(x=>(x-avg(a))**2))),round=(v,n=6)=>Number(v.toFixed(n)),sig=z=>1/(1+Math.exp(-clamp(z,-35,35)));
+function rng(seed){let t=seed>>>0;return ()=>{t+=0x6D2B79F5;let a=t;a=Math.imul(a^a>>>15,a|1);a^=a+Math.imul(a^a>>>7,a|61);return ((a^a>>>14)>>>0)/4294967296;};}
+const norm=r=>Math.sqrt(-2*Math.log(Math.max(1e-12,r())))*Math.cos(2*Math.PI*r());
+const pick=(a,r)=>a[Math.floor(r()*a.length)];
+function shuffle(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function lexicon(text){const words=String(text||'').toLowerCase().match(/[a-z]+/g)||[];let positive=0,challenge=0;for(const w of words){positive+=POS.includes(w);challenge+=CHALLENGE.includes(w);}return {positive,challenge,matched:positive+challenge,words:words.length,balance:(positive+challenge)?(positive-challenge)/(positive+challenge):0,present:words.length>0};}
+function synthText(z,r){const list=z>.38?POS:z<-.38?CHALLENGE:mid;const second=r()<.72?list:(z>0?CHALLENGE:POS);return pick(['This week felt','My journal notes were','This week seemed','I described the week as'],r)+' '+pick(list,r)+' and '+pick(second,r)+'. '+pick(['I reviewed my routine today.','I recorded several daily moments.','I made time for a reflection.','I considered my weekly pattern.'],r);}
+function createCohort(seed,n,scenario='standard'){
+ if(!Number.isInteger(seed)||seed<0||seed>100000||!Number.isInteger(n)||n<100||n>1000||!['standard','shifted'].includes(scenario))throw Error('Choose a supported seed, cohort and simulation profile.');
+ const r=rng(seed+487+1000003*(scenario==='shifted'));let people=[];
+ for(let i=0;i<n;i++){
+  const channel=r()<.5?'A':'B', base=norm(r)*.8, propensity=norm(r)*.8,shift=(scenario==='shifted'), weeks=[];let latent=base+norm(r)*.3, habits=norm(r)*.4;
+  for(let w=1;w<=12;w++){
+   latent=.73*latent+.27*base+.23*Math.sin(w/2+i*.13)+norm(r)*.45;
+   habits=.66*habits+.34*propensity+norm(r)*.43;
+   let surveyIndex=clamp(60+15*latent+3*habits+norm(r)*8,5,98);
+   const surveyPresent=r()<(channel==='A'?.94:.86)-(shift&&w>=9?.12:0);
+   const wearPresent=r()<(channel==='A'?.95:.80)-(shift&&w>=9?.20:0);
+   const wearable=wearPresent?{activity:round(clamp(6.1+1.05*latent+1.25*habits+norm(r)*1.3+(shift&&w>=9?.6:0),.5,13.5),3),rest:round(clamp(7+.35*latent+.3*habits+norm(r)*.65,3.5,10.5),3),regularity:round(clamp(sig(.75*latent+.7*habits+norm(r)*.8)),3)}:null;
+   const journalPresent=r()<sig(.3+1.1*habits+.45*latent+(channel==='A'?.3:-.25)-(shift&&w>=9?.32:0));
+   const text=journalPresent?synthText(latent+norm(r)*.65+(shift&&w>=9?.25:0),r):'';
+   weeks.push({week:w,survey:surveyPresent?round(surveyIndex,3):null,latent_index:round(surveyIndex,3),wearable,text,journalPresent});
+  }
+  people.push({id:'MH-'+String(i+1).padStart(4,'0'),channel,weeks});
+ }return people;
+}
+function featureWindow(person,end,task){
+ const history=person.weeks.filter(w=>w.week>=end-2&&w.week<=end),future=person.weeks.find(w=>w.week===end+1);
+ if(history.length!==3||!future||!TASKS[task])throw Error('Choose a three-week window with a succeeding simulated week.');
+ const survey=history.filter(w=>w.survey!==null),s=survey.map(w=>w.survey),wear=history.filter(w=>w.wearable),j=history.filter(w=>w.journalPresent).map(w=>lexicon(w.text));
+ // Explicit neutral constants predeclared; coverage features expose missingness.
+ const x=[s.length?avg(s):60,s.length>1?s[s.length-1]-s[0]:0,sd(s),s.length/3,
+  wear.length?avg(wear.map(w=>w.wearable.activity)):6,wear.length?avg(wear.map(w=>w.wearable.rest)):7,wear.length?avg(wear.map(w=>w.wearable.regularity)):.5,wear.length/3,
+  avg(j.map(v=>v.balance)),j.length>1?j[j.length-1].balance-j[0].balance:0,j.length/3,avg(j.map(v=>v.words))];
+ return {id:person.id,channel:person.channel,end,targetWeek:end+1,y:task==='checkin'?Number(future.latent_index>=60):Number(future.journalPresent),x:x.map(v=>round(v)),history};
+}
+function partition(people,seed,task){
+ const ids=shuffle(people,rng(seed+0x76ab)),n=ids.length,a=Math.floor(.6*n),b=a+Math.floor(.1*n),c=b+Math.floor(.1*n);
+ const groups={train:ids.slice(0,a),calA:ids.slice(a,b),calB:ids.slice(b,c),test:ids.slice(c)};
+ const map=(ps,ends)=>ps.flatMap(p=>ends.map(end=>featureWindow(p,end,task)));
+ return {groups,train:map(groups.train,[4,6,8]),calA:map(groups.calA,[8]),calB:map(groups.calB,[8]),test:map(groups.test,[10])};
+}
+function scaling(rows,mask){const means=mask.map(i=>avg(rows.map(r=>r.x[i]))),scales=mask.map((i,j)=>Math.max(1e-4,Math.sqrt(avg(rows.map(r=>(r.x[i]-means[j])**2)))));return {means,scales,apply:x=>mask.map((i,j)=>clamp((x[i]-means[j])/scales[j],-8,8))};}
+function logReg(rows,mask){
+ const scale=scaling(rows,mask), xs=rows.map(r=>scale.apply(r.x)), y=rows.map(r=>r.y), n=y.length, weights=new Array(mask.length+1).fill(0);weights[0]=Math.log((y.reduce((a,b)=>a+b,0)+1)/(n-y.reduce((a,b)=>a+b,0)+1));
+ for(let it=0;it<180;it++){let g=new Array(weights.length).fill(0);for(let i=0;i<n;i++){const p=sig(weights[0]+xs[i].reduce((s,x,j)=>s+x*weights[j+1],0)),d=p-y[i];g[0]+=d;for(let j=0;j<xs[i].length;j++)g[j+1]+=d*xs[i][j];}const lr=.34/(1+it*.006);weights[0]-=lr*g[0]/n;for(let j=1;j<weights.length;j++)weights[j]-=lr*(g[j]/n+.018*weights[j]);}
+ return {predict:x=>sig(weights[0]+scale.apply(x).reduce((s,z,j)=>s+z*weights[j+1],0)),weights,mask,means:scale.means,scales:scale.scales};
+}
+const impurity=(pos,n)=>n?2*(pos/n)*(1-pos/n):0;
+function tree(rows,mask,r,mode,depth=0){
+ const n=rows.length,pos=rows.reduce((s,x)=>s+x.y,0), leaf={p:(pos+1)/(n+2)};
+ if(depth>=6||n<12||pos===0||pos===n)return leaf;
+ let best=null;const candidates=shuffle(mask,r).slice(0,Math.max(2,Math.ceil(Math.sqrt(mask.length))));
+ for(const f of candidates){
+  const vals=rows.map(x=>x.x[f]).sort((a,b)=>a-b);if(vals[0]===vals[n-1])continue;
+  const thresholds=mode==='rf'?[.15,.3,.5,.7,.85].map(q=>vals[Math.floor((n-1)*q)]):Array.from({length:5},()=>vals[0]+r()*(vals[n-1]-vals[0]));
+  for(const threshold of thresholds){
+   let nl=0,lp=0;for(const row of rows)if(row.x[f]<=threshold){nl++;lp+=row.y;}
+   if(nl<5||n-nl<5)continue;
+   const gain=impurity(pos,n)-(nl/n)*impurity(lp,nl)-(1-nl/n)*impurity(pos-lp,n-nl);
+   if(!best||gain>best.gain)best={f,threshold,gain};
+  }
+ }
+ if(!best||best.gain<1e-6)return leaf;
+ const left=rows.filter(row=>row.x[best.f]<=best.threshold),right=rows.filter(row=>row.x[best.f]>best.threshold);
+ return {f:best.f,t:best.threshold,left:tree(left,mask,r,mode,depth+1),right:tree(right,mask,r,mode,depth+1)};
+}
+function forest(rows,mask,seed,mode){const r=rng(seed+(mode==='rf'?117:229)),count=25,trees=[];for(let i=0;i<count;i++){const sample=mode==='rf'?Array.from({length:rows.length},()=>rows[Math.floor(r()*rows.length)]):rows;trees.push(tree(sample,mask,r,mode));}
+ const walk=(t,x)=>t.p!==undefined?t.p:walk(x[t.f]<=t.t?t.left:t.right,x);return {predict:x=>avg(trees.map(t=>walk(t,x))),trees,mask};}
+function fit(rows,model,seed,mask=masks.combined){if(!MODELS[model]||!rows.length)throw Error('Select a supported model and cohort.');return model==='lr'?logReg(rows,mask):forest(rows,mask,seed,model);}
+function temp(p,t){p=clamp(p,1e-7,1-1e-7);return sig(Math.log(p/(1-p))/t);}
+function calibrate(raw,calA,calB,alpha=.1){
+ let best={t:1,nll:Infinity};const grid=[.55,.7,.85,1,1.15,1.35,1.6,1.9,2.3,2.8,3.2];
+ const ca=calA.map(r=>({p:raw.predict(r.x),y:r.y}));
+ for(const t of grid){const nll=avg(ca.map(r=>{const p=clamp(temp(r.p,t),1e-9,1-1e-9);return -(r.y*Math.log(p)+(1-r.y)*Math.log(1-p));}));if(nll<best.nll)best={t,nll};}
+ const predict=x=>temp(raw.predict(x),best.t),scores=calB.map(r=>r.y?1-predict(r.x):predict(r.x)).sort((a,b)=>a-b);
+ const rank=Math.ceil((scores.length+1)*(1-alpha)),q=rank>scores.length?1:scores[rank-1];
+ const set=p=>[0,1].filter(y=>(y?1-p:p)<=q+1e-12);
+ return {predict,raw,temperature:best.t,q,alpha,rank,set};
+}
+function auc(rows){const asc=rows.slice().sort((a,b)=>a.p-b.p);let sum=0,pos=0;for(let i=0;i<asc.length;){let j=i+1;while(j<asc.length&&Math.abs(asc[j].p-asc[i].p)<1e-12)j++;const rank=(i+1+j)/2;for(let k=i;k<j;k++)if(asc[k].y){sum+=rank;pos++;}i=j;}const neg=rows.length-pos;return pos&&neg?(sum-pos*(pos+1)/2)/(pos*neg):null;}
+function metrics(rows){
+ const n=rows.length;if(!n)return null;const cm=[[0,0],[0,0]],bins=Array.from({length:10},(_,i)=>({i,n:0,confidence:0,correct:0}));
+ let cover=0,totalSet=0,accepted=0,acceptedErr=0,brier=0;for(const r of rows){const yh=Number(r.p>=.5),good=Number(yh===r.y),conf=Math.max(r.p,1-r.p),bi=bins[Math.min(9,Math.floor(conf*10))];cm[r.y][yh]++;bi.n++;bi.confidence+=conf;bi.correct+=good;brier+=(r.p-r.y)**2;cover+=r.set.includes(r.y);totalSet+=r.set.length;if(conf>=.7&&r.set.length===1){accepted++;acceptedErr+=1-good;}}
+ const recalls=[],f1s=[];for(let k=0;k<2;k++){const tp=cm[k][k],support=cm[k][0]+cm[k][1],pred=cm[0][k]+cm[1][k];if(support)recalls.push(tp/support);f1s.push(support+pred?2*tp/(support+pred):0);}
+ const ece=bins.reduce((s,b)=>s+(b.n?b.n/n*Math.abs(b.correct/b.n-b.confidence/b.n):0),0);
+ return {n,accuracy:(cm[0][0]+cm[1][1])/n,balanced:recalls.length===2?avg(recalls):null,macroF1:avg(f1s),auc:auc(rows),brier:brier/n,ece,coverage:cover/n,setSize:totalSet/n,retained:accepted/n,retainedError:accepted?acceptedErr/accepted:null,accepted,acceptedErr,cm,bins:bins.map(b=>({n:b.n,confidence:b.n?b.confidence/b.n:null,accuracy:b.n?b.correct/b.n:null})),positive:cm[1][0]+cm[1][1]};
+}
+function evaluate(cal,rows){const predictions=rows.map(r=>{const p=cal.predict(r.x);return {id:r.id,channel:r.channel,end:r.end,targetWeek:r.targetWeek,y:r.y,p,set:cal.set(p)};});return {predictions,metrics:metrics(predictions),groups:['A','B'].map(channel=>({channel,...metrics(predictions.filter(r=>r.channel===channel))}))};}
+function fitEval(split,model,seed,mask=masks.combined){const raw=fit(split.train,model,seed,mask),cal=calibrate(raw,split.calA,split.calB),e=evaluate(cal,split.test);return {cal,...e,temperature:cal.temperature,q:cal.q};}
+function run({seed=42,n=360,scenario='standard',task='checkin'}={}){
+ if(!TASKS[task])throw Error('Choose a research module.');const people=createCohort(seed,n,scenario),split=partition(people,seed,task),models={};
+ for(const id of Object.keys(MODELS))models[id]=fitEval(split,id,seed);
+ const ablation={combined:{metrics:models.lr.metrics}};for(const k of ['survey','wearable','journal'])ablation[k]={metrics:fitEval(split,'lr',seed,masks[k]).metrics};
+ const timeline=Array.from({length:12},(_,i)=>{const w=people.map(p=>p.weeks[i]),survey=w.filter(x=>x.survey!==null),wear=w.filter(x=>x.wearable),jour=w.filter(x=>x.journalPresent);return {week:i+1,checkin:survey.length?avg(survey.map(x=>x.survey)):null,activity:wear.length?avg(wear.map(x=>x.wearable.activity)):null,journalRate:jour.length/w.length,wearRate:wear.length/w.length,surveyRate:survey.length/w.length};});
+ return {version:VERSION,seed,n,scenario,task,people,split,models,ablation,timeline};
+}
+function groupsOf(){return GROUPS.map(g=>FEATURES.map((f,i)=>f.group===g?i:-1).filter(i=>i>=0));}
+function explain(run,model,id){
+ const entry=run.split.test.find(r=>r.id===id)||run.split.test[0],cal=run.models[model].cal,baseline=FEATURES.map((_,i)=>avg(run.split.train.map(r=>r.x[i]))),p=cal.predict(entry.x),gs=groupsOf(),perm=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]],vals=[0,0,0];
+ for(const order of perm){let x=baseline.slice(),prev=cal.predict(x);for(const k of order){for(const idx of gs[k])x[idx]=entry.x[idx];const next=cal.predict(x);vals[k]+=(next-prev)/perm.length;prev=next;}}
+ const basep=cal.predict(baseline),person=run.people.find(a=>a.id===entry.id);
+ return {entry,p,basep,attribution:GROUPS.map((group,i)=>({group,value:vals[i]})),residual:p-basep-vals.reduce((s,x)=>s+x,0),person,scenarios:scenarioSearch(run,model,entry)};
+}
+function scenarioSearch(run,model,entry){
+ const cal=run.models[model].cal,target=Number(cal.predict(entry.x)<.5),gs=groupsOf(),sdx=FEATURES.map((_,i)=>Math.max(.02,sd(run.split.train.map(r=>r.x[i])))),r=rng(run.seed+Number(entry.id.slice(3))*113+90);
+ const donor=shuffle(run.split.train,r).slice(0,Math.min(100,run.split.train.length)),candidates=[];
+ for(const d of donor)for(let k=0;k<gs.length;k++){
+  const features=entry.x.slice();for(const f of gs[k])features[f]=d.x[f];const p=cal.predict(features);if(Number(p>=.5)!==target)continue;
+  const idx=gs[k],distance=Math.sqrt(avg(idx.map(f=>((features[f]-entry.x[f])/sdx[f])**2))),stress=[-.12,0,.12].map(shift=>{const x=features.slice();for(const f of idx)x[f]=clamp(x[f]+shift*sdx[f],FEATURES[f].lo,FEATURES[f].hi);return Number(cal.predict(x)>=.5)===target;});
+  const retention=avg(stress.map(Number));candidates.push({group:GROUPS[k],donor:d.id,donorWindow:d.end,features,p,distance,retention,target});
+ }
+ const nearest=candidates.slice().sort((a,b)=>a.distance-b.distance||b.retention-a.retention)[0]||null;
+ const stable=candidates.slice().sort((a,b)=>(a.distance+.9*(1-a.retention))-(b.distance+.9*(1-b.retention))||b.retention-a.retention)[0]||null;
+ return {searchCount:donor.length*3,feasible:candidates.length,target,nearest,stable};
+}
+function safeMetric(m){const o={};for(const k of ['n','accuracy','balanced','macroF1','auc','brier','ece','coverage','setSize','retained','retainedError','accepted','acceptedErr','positive'])o[k]=m[k];return o;}
+function summary(run){return {version:VERSION,seed:run.seed,n:run.n,scenario:run.scenario,task:run.task,scope:'Fictional research cohorts; synthetic outcomes',counts:Object.fromEntries(Object.entries(run.split.groups).map(([k,v])=>[k,v.length])),rowCounts:Object.fromEntries(['train','calA','calB','test'].map(k=>[k,run.split[k].length])),models:Object.fromEntries(Object.entries(run.models).map(([id,m])=>[id,{metrics:m.metrics,temperature:m.temperature,q:m.q,groups:m.groups,predictions:m.predictions}])),ablation:run.ablation,timeline:run.timeline};}
+return {VERSION,MODELS,TASKS,FEATURES,GROUPS,masks,POS,CHALLENGE,lexicon,createCohort,featureWindow,partition,fit,calibrate,metrics,auc,evaluate,run,summary,explain,scenarioSearch,safeMetric,rng,shuffle,avg,sd};
+});
+
+</script>
+<script>
+/* Generated from validation/research_summary.json */
+window.MindHealthBenchmark = {"format":"browser-release","scope":"Internal synthetic computation only","seeds":[101,202,303,404,505],"n":360,"tasks":["checkin","journal"],"profiles":["standard","shifted"],"modelRuns":60,"heldOutPredictions":4320,"ablationRuns":80,"scenarioCases":300,"feasibleScenarioCases":294,"subjectAssignments":7200,"summary":[{"task":"checkin","profile":"standard","model":"lr","runs":5,"accuracy":0.7888888888888889,"balanced":0.7886248135569536,"macroF1":0.7871632375523075,"auc":0.8875944640197689,"brier":0.14760085378421406,"ece":0.11587830920385551,"coverage":0.9194444444444445,"setSize":1.2916666666666667,"retained":0.5694444444444444,"retainedError":0.09149606661353019,"macroF1Min":0.6386100386100386,"macroF1Max":0.8610038610038611,"scenarioCases":25,"scenarioFeasible":25,"nearestDistance":1.01038040206926,"stableDistance":1.0398383447541115,"nearestRetention":0.8400000000000002,"stableRetention":0.9733333333333334},{"task":"checkin","profile":"standard","model":"rf","runs":5,"accuracy":0.7833333333333334,"balanced":0.783983556516503,"macroF1":0.7810994820686192,"auc":0.8684628685378177,"brier":0.15981716132548446,"ece":0.1081976198893511,"coverage":0.9166666666666666,"setSize":1.386111111111111,"retained":0.5333333333333332,"retainedError":0.1056849089362037,"macroF1Min":0.6775073028237586,"macroF1Max":0.8321678321678322,"scenarioCases":25,"scenarioFeasible":25,"nearestDistance":0.987851062521709,"stableDistance":1.0671645795976483,"nearestRetention":0.7199999999999999,"stableRetention":0.9733333333333334},{"task":"checkin","profile":"standard","model":"et","runs":5,"accuracy":0.788888888888889,"balanced":0.7896043776861047,"macroF1":0.7870654842674437,"auc":0.866862047714231,"brier":0.15921764048211062,"ece":0.10975623872639526,"coverage":0.8861111111111111,"setSize":1.286111111111111,"retained":0.5694444444444444,"retainedError":0.13291224456547038,"macroF1Min":0.7078260869565217,"macroF1Max":0.8601398601398602,"scenarioCases":25,"scenarioFeasible":24,"nearestDistance":0.8870554690425504,"stableDistance":0.9362251586496996,"nearestRetention":0.8333333333333334,"stableRetention":0.986111111111111},{"task":"checkin","profile":"shifted","model":"lr","runs":5,"accuracy":0.7694444444444444,"balanced":0.7681130350996599,"macroF1":0.7675897649301057,"auc":0.8493181600026605,"brier":0.1575880472447211,"ece":0.11926967653428085,"coverage":0.9472222222222222,"setSize":1.527777777777778,"retained":0.45,"retainedError":0.0946558609349307,"macroF1Min":0.6664092664092665,"macroF1Max":0.8888888888888888,"scenarioCases":25,"scenarioFeasible":25,"nearestDistance":0.8020838166675165,"stableDistance":0.8867278757673227,"nearestRetention":0.7866666666666667,"stableRetention":1},{"task":"checkin","profile":"shifted","model":"rf","runs":5,"accuracy":0.7694444444444446,"balanced":0.7691416000306639,"macroF1":0.7674987490512709,"auc":0.8401761045663484,"brier":0.16438752509068505,"ece":0.0907745338084781,"coverage":0.9583333333333334,"setSize":1.6083333333333336,"retained":0.35277777777777775,"retainedError":0.05791187739463601,"macroF1Min":0.7037037037037037,"macroF1Max":0.8435710053328067,"scenarioCases":25,"scenarioFeasible":24,"nearestDistance":0.6881862587013662,"stableDistance":0.7560985496313918,"nearestRetention":0.7777777777777778,"stableRetention":0.9583333333333334},{"task":"checkin","profile":"shifted","model":"et","runs":5,"accuracy":0.763888888888889,"balanced":0.7627094503727077,"macroF1":0.7618099784286827,"auc":0.85074286270195,"brier":0.15796584903575278,"ece":0.09168451311370066,"coverage":0.961111111111111,"setSize":1.5583333333333333,"retained":0.39444444444444443,"retainedError":0.06965716429107276,"macroF1Min":0.6804939224387421,"macroF1Max":0.8610038610038611,"scenarioCases":25,"scenarioFeasible":23,"nearestDistance":0.7187189158661763,"stableDistance":0.7603209308246727,"nearestRetention":0.8695652173913043,"stableRetention":0.9855072463768115},{"task":"journal","profile":"standard","model":"lr","runs":5,"accuracy":0.675,"balanced":0.6397348484848484,"macroF1":0.6410158706099599,"auc":0.6898357917802362,"brier":0.21422088808763523,"ece":0.08449195022736007,"coverage":0.9111111111111111,"setSize":1.6777777777777778,"retained":0.2638888888888889,"retainedError":0.26809782608695654,"macroF1Min":0.6051765738100461,"macroF1Max":0.675187969924812,"scenarioCases":25,"scenarioFeasible":25,"nearestDistance":0.9187359937616438,"stableDistance":0.9921422540101196,"nearestRetention":0.76,"stableRetention":0.9866666666666666},{"task":"journal","profile":"standard","model":"rf","runs":5,"accuracy":0.6583333333333334,"balanced":0.6216059403559403,"macroF1":0.6215093382924556,"auc":0.6819619809203143,"brier":0.21514118355350362,"ece":0.07163380561852341,"coverage":0.95,"setSize":1.761111111111111,"retained":0.12222222222222223,"retainedError":0.12142857142857141,"macroF1Min":0.5734422880490296,"macroF1Max":0.699934196095635,"scenarioCases":25,"scenarioFeasible":25,"nearestDistance":0.8088197095156127,"stableDistance":0.8644900355558878,"nearestRetention":0.7066666666666666,"stableRetention":0.8933333333333334},{"task":"journal","profile":"standard","model":"et","runs":5,"accuracy":0.6694444444444445,"balanced":0.6237806637806638,"macroF1":0.6227129578422572,"auc":0.6977023876329431,"brier":0.21216503260154157,"ece":0.06672095104891221,"coverage":0.9277777777777778,"setSize":1.6777777777777778,"retained":0.24722222222222223,"retainedError":0.15794117647058825,"macroF1Min":0.5737627279185413,"macroF1Max":0.712511091393079,"scenarioCases":25,"scenarioFeasible":25,"nearestDistance":0.9285219744468304,"stableDistance":0.9728948839970457,"nearestRetention":0.8266666666666669,"stableRetention":0.96},{"task":"journal","profile":"shifted","model":"lr","runs":5,"accuracy":0.6,"balanced":0.6053645904748846,"macroF1":0.5973284577814677,"auc":0.655050715204224,"brier":0.256283027522348,"ece":0.14457702728538716,"coverage":0.9333333333333333,"setSize":1.761111111111111,"retained":0.21944444444444447,"retainedError":0.3464335000862515,"macroF1Min":0.5468135326514556,"macroF1Max":0.6377708978328174,"scenarioCases":25,"scenarioFeasible":25,"nearestDistance":1.2128936734997346,"stableDistance":1.303991843390027,"nearestRetention":0.7466666666666667,"stableRetention":1},{"task":"journal","profile":"shifted","model":"rf","runs":5,"accuracy":0.5916666666666667,"balanced":0.5967764871867038,"macroF1":0.5867756401227546,"auc":0.6571169119467946,"brier":0.2523956997129464,"ece":0.1368520357095228,"coverage":0.913888888888889,"setSize":1.7305555555555556,"retained":0.21388888888888893,"retainedError":0.4258597285067873,"macroF1Min":0.5263157894736843,"macroF1Max":0.6625,"scenarioCases":25,"scenarioFeasible":24,"nearestDistance":0.8916536083691168,"stableDistance":1.014596891679276,"nearestRetention":0.6527777777777776,"stableRetention":0.9166666666666666},{"task":"journal","profile":"shifted","model":"et","runs":5,"accuracy":0.5972222222222222,"balanced":0.6031146650477146,"macroF1":0.5957433697157997,"auc":0.6547709762144747,"brier":0.25177632901646946,"ece":0.13955709676751965,"coverage":0.9222222222222223,"setSize":1.6916666666666664,"retained":0.21666666666666665,"retainedError":0.2233692338955497,"macroF1Min":0.5394456289978677,"macroF1Max":0.6527107852595022,"scenarioCases":25,"scenarioFeasible":24,"nearestDistance":1.0178933668498142,"stableDistance":1.0701610029757134,"nearestRetention":0.8055555555555555,"stableRetention":0.9722222222222222}],"channelSummary":[{"task":"checkin","profile":"standard","channel":"combined","runs":5,"macroF1":0.7871632375523075,"auc":0.8875944640197689,"ece":0.11587830920385551},{"task":"checkin","profile":"standard","channel":"survey","runs":5,"macroF1":0.7874857627945686,"auc":0.8759291983539214,"ece":0.09903899093886417},{"task":"checkin","profile":"standard","channel":"wearable","runs":5,"macroF1":0.7396968506696069,"auc":0.8268633972651889,"ece":0.09921142222799254},{"task":"checkin","profile":"standard","channel":"journal","runs":5,"macroF1":0.6730101565838572,"auc":0.7407704361855252,"ece":0.10561648815882638},{"task":"checkin","profile":"shifted","channel":"combined","runs":5,"macroF1":0.7675897649301057,"auc":0.8493181600026605,"ece":0.11926967653428085},{"task":"checkin","profile":"shifted","channel":"survey","runs":5,"macroF1":0.7751625508457403,"auc":0.8606751051440271,"ece":0.09998965206511443},{"task":"checkin","profile":"shifted","channel":"wearable","runs":5,"macroF1":0.7025156151506193,"auc":0.7701052678865425,"ece":0.09319991777942577},{"task":"checkin","profile":"shifted","channel":"journal","runs":5,"macroF1":0.672315693884508,"auc":0.7426063125827091,"ece":0.07554858035693754},{"task":"journal","profile":"standard","channel":"combined","runs":5,"macroF1":0.6410158706099599,"auc":0.6898357917802362,"ece":0.08449195022736007},{"task":"journal","profile":"standard","channel":"survey","runs":5,"macroF1":0.5815196523406009,"auc":0.6594885695580139,"ece":0.07123856040202332},{"task":"journal","profile":"standard","channel":"wearable","runs":5,"macroF1":0.6305437447370416,"auc":0.705792949334616,"ece":0.09147159710838179},{"task":"journal","profile":"standard","channel":"journal","runs":5,"macroF1":0.5908087361988897,"auc":0.6339055067874513,"ece":0.07587981832607504},{"task":"journal","profile":"shifted","channel":"combined","runs":5,"macroF1":0.5973284577814677,"auc":0.655050715204224,"ece":0.14457702728538716},{"task":"journal","profile":"shifted","channel":"survey","runs":5,"macroF1":0.5432244567935082,"auc":0.6218617158793888,"ece":0.12861089595493697},{"task":"journal","profile":"shifted","channel":"wearable","runs":5,"macroF1":0.5943964585068289,"auc":0.6520148886643018,"ece":0.13649122527197463},{"task":"journal","profile":"shifted","channel":"journal","runs":5,"macroF1":0.5695184510120959,"auc":0.6066991134904254,"ece":0.10678165444579482}],"runs":[{"seed":101,"profile":"standard","task":"checkin","counts":{"train":216,"calA":36,"calB":36,"test":72},"rows":{"train":648,"calA":36,"calB":36,"test":72}},{"seed":101,"profile":"standard","task":"journal","counts":{"train":216,"calA":36,"calB":36,"test":72},"rows":{"train":648,"calA":36,"calB":36,"test":72}},{"seed":101,"profile":"shifted","task":"checkin","counts":{"train":216,"calA":36,"calB":36,"test":72},"rows":{"train":648,"calA":36,"calB":36,"test":72}},{"seed":101,"profile":"shifted","task":"journal","counts":{"train":216,"calA":36,"calB":36,"test":72},"rows":{"train":648,"calA":36,"calB":36,"test":72}},{"seed":202,"profile":"standard","task":"checkin","counts":{"train":216,"calA":36,"calB":36,"test":72},"rows":{"train":648,"calA":36,"calB":36,"test":72}},{"seed":202,"profile":"standard","task":"journal","counts":{"train":216,"calA":36,"calB":36,"test":72},"rows":{"train":648,"calA":36,"calB":36,"test":72}},{"seed":202,"profile":"shifted","task":"checkin","counts":{"train":216,"calA":36,"calB":36,"test":72},"rows":{"train":648,"calA":36,"calB":36,"test":72}},{"seed":202,"profile":"shifted","task":"journal","counts":{"train":216,"calA":36,"calB":36,"test":72},"rows":{"train":648,"calA":36,"calB":36,"test":72}},{"seed":303,"profile":"standard","task":"checkin","counts":{"train":216,"calA":36,"calB":36,"test":72},"rows":{"train":648,"calA":36,"calB":36,"test":72}},{"seed":303,"profile":"standard","task":"journal","counts":{"train":216,"calA":36,"calB":36,"test":72},"rows":{"train":648,"calA":36,"calB":36,"test":72}},{"seed":303,"profile":"shifted","task":"checkin","counts":{"train":216,"calA":36,"calB":36,"test":72},"rows":{"train":648,"calA":36,"calB":36,"test":72}},{"seed":303,"profile":"shifted","task":"journal","counts":{"train":216,"calA":36,"calB":36,"test":72},"rows":{"train":648,"calA":36,"calB":36,"test":72}},{"seed":404,"profile":"standard","task":"checkin","counts":{"train":216,"calA":36,"calB":36,"test":72},"rows":{"train":648,"calA":36,"calB":36,"test":72}},{"seed":404,"profile":"standard","task":"journal","counts":{"train":216,"calA":36,"calB":36,"test":72},"rows":{"train":648,"calA":36,"calB":36,"test":72}},{"seed":404,"profile":"shifted","task":"checkin","counts":{"train":216,"calA":36,"calB":36,"test":72},"rows":{"train":648,"calA":36,"calB":36,"test":72}},{"seed":404,"profile":"shifted","task":"journal","counts":{"train":216,"calA":36,"calB":36,"test":72},"rows":{"train":648,"calA":36,"calB":36,"test":72}},{"seed":505,"profile":"standard","task":"checkin","counts":{"train":216,"calA":36,"calB":36,"test":72},"rows":{"train":648,"calA":36,"calB":36,"test":72}},{"seed":505,"profile":"standard","task":"journal","counts":{"train":216,"calA":36,"calB":36,"test":72},"rows":{"train":648,"calA":36,"calB":36,"test":72}},{"seed":505,"profile":"shifted","task":"checkin","counts":{"train":216,"calA":36,"calB":36,"test":72},"rows":{"train":648,"calA":36,"calB":36,"test":72}},{"seed":505,"profile":"shifted","task":"journal","counts":{"train":216,"calA":36,"calB":36,"test":72},"rows":{"train":648,"calA":36,"calB":36,"test":72}}]};
+
+</script>
+<script>
+/* MindHealth Analytics — user interface controller. */
+(function(){
+'use strict';
+const E=window.MindHealthEngine,B=window.MindHealthBenchmark,$=id=>document.getElementById(id);
+const titles={overview:'Experiment overview',longitudinal:'Longitudinal lab',explain:'Explanation lab',audit:'Reliability & audit',benchmark:'Research benchmark',methods:'Methods & evidence'};
+const descriptions={checkin:'Explore next-week simulated check-in patterns through multimodal signals.',journal:'Explore next-week simulated journal participation across longitudinal channels.'};
+const labels={combined:'Combined channels',survey:'Survey only',wearable:'Wearable only',journal:'Journal only'};
+const color=['#087d79','#7069b1','#4e83ad'];
+let task='checkin',tab='overview',run=null,caseId=null,token=0;
+const pct=(n,d=1)=>n===null||n===undefined||!Number.isFinite(n)?'—':(100*n).toFixed(d)+'%';
+const dec=(n,d=3)=>n===null||n===undefined||!Number.isFinite(n)?'—':Number(n).toFixed(d);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const selected=()=>$('model').value;
+const metric=(label,value,note)=>'<div class="card"><div class="metric-label">'+label+'</div><div class="metric-value">'+value+'</div><div class="metric-foot">'+note+'</div></div>';
+const cell=(v,cl='')=>'<td'+(cl?' class="'+cl+'"':'')+'>'+v+'</td>';
+const table=(heads,rows)=>'<div class="table-wrap"><table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';
+const chart=(id,small=false)=>'<div class="chart '+(small?'chart-small':'')+'"><canvas id="'+id+'" role="img" aria-label="Research chart"></canvas></div>';
+const card=(h,p,content)=>'<section class="card"><h2>'+h+'</h2>'+(p?'<p>'+p+'</p>':'')+content+'</section>';
+const bar=(name,v,cl='',shown=pct(v))=>'<div class="baritem"><span>'+name+'</span><div class="track"><div class="fill '+cl+'" style="width:'+Math.max(0,Math.min(100,100*(v||0)))+'%"></div></div><span class="value">'+shown+'</span></div>';
+function nav(){document.querySelectorAll('.module').forEach(n=>n.classList.toggle('active',n.dataset.task===task));document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.tab===tab));$('crumb').textContent=titles[tab];$('title').textContent=E.TASKS[task].name;$('description').textContent=descriptions[task];$('task-type').textContent=task==='checkin'?'Longitudinal behavioral research':'Journal participation research';}
+function draw(id,series,min,max,yTicks,labelsX){
+ const canvas=$(id);if(!canvas||!canvas.getContext)return;
+ const ctx=canvas.getContext('2d');if(!ctx)return;
+ const w=Math.max(240,canvas.clientWidth||520),h=Math.max(150,canvas.clientHeight||190),dpr=window.devicePixelRatio||1;canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr);const pad={left:38,right:12,top:13,bottom:26},pw=w-pad.left-pad.right,ph=h-pad.top-pad.bottom;
+ const y=v=>pad.top+ph*(1-(v-min)/(max-min)),x=i=>pad.left+(i/(Math.max(1,labelsX.length-1)))*pw;
+ ctx.font='10px system-ui';ctx.textAlign='right';ctx.fillStyle='#60777e';ctx.strokeStyle='#e3ebeb';ctx.lineWidth=1;
+ yTicks.forEach(t=>{ctx.beginPath();ctx.moveTo(pad.left,y(t));ctx.lineTo(w-pad.right,y(t));ctx.stroke();ctx.fillText(String(t),pad.left-6,y(t)+3);});
+ ctx.textAlign='center';labelsX.forEach((l,i)=>{if(i===0||i===labelsX.length-1||i%2===0)ctx.fillText(l,x(i),h-7);});
+ series.forEach((s,k)=>{ctx.strokeStyle=s.color||color[k];ctx.lineWidth=2.5;ctx.beginPath();let begun=false;s.values.forEach((v,i)=>{if(v===null||v===undefined){begun=false;return;}if(!begun){ctx.moveTo(x(i),y(v));begun=true;}else ctx.lineTo(x(i),y(v));});ctx.stroke();ctx.fillStyle=s.color||color[k];s.values.forEach((v,i)=>{if(v===null||v===undefined)return;ctx.beginPath();ctx.arc(x(i),y(v),3,0,Math.PI*2);ctx.fill();});});
+}
+function overview(){
+ const m=run.models[selected()].metrics;
+ const mRows=Object.entries(run.models).map(([id,r])=>'<tr class="'+(id===selected()?'focus':'')+'">'+cell('<b>'+E.MODELS[id]+'</b>')+cell(dec(r.metrics.macroF1),'numeric')+cell(pct(r.metrics.balanced),'numeric')+cell(dec(r.metrics.auc),'numeric')+cell(dec(r.metrics.brier),'numeric')+cell(dec(r.metrics.ece),'numeric')+cell(pct(r.metrics.coverage),'numeric')+'</tr>');
+ const a=Object.entries(run.ablation).map(([key,v],i)=>bar(labels[key],v.metrics.macroF1,['','blue','purple','amber'][i],dec(v.metrics.macroF1))).join('');
+ const s=run.split;
+ return '<div class="grid metrics">'+metric('Macro F1',dec(m.macroF1),'Class-balanced score')+metric('Balanced accuracy',pct(m.balanced),'Mean class recall')+metric('ROC AUC',dec(m.auc),'Ranking discrimination')+metric('Calibration error',dec(m.ece),'Top-label ECE')+'</div>'+
+ '<div class="grid two">'+card('Longitudinal signals','Cohort-wide fictional observations, 12 weeks.',chart('timeline')+'<div class="legend"><span><b style="background:#087d79"></b>Mean check-in index</span><span><b style="background:#7069b1"></b>Journal participation (%)</span><span><b style="background:#4e83ad"></b>Wearable availability (%)</span></div>')+
+ card('Channel comparison','Logistic model, identical held-out participants.', '<div class="barlist">'+a+'</div><div class="notice-inline">Compare survey, wearable and journal signal families through controlled modality ablation.</div>')+'</div>'+
+ '<div class="grid">'+card('Complete model benchmark','Held-out simulated outcome: '+E.TASKS[task].target+'. '+m.n+' distinct evaluation participants.',table(['Model','Macro F1','Bal. accuracy','ROC AUC','Brier','ECE','Set coverage'],mRows))+'</div>'+
+ '<div class="grid three">'+card('Training','Participant-disjoint windows at weeks 4, 6 and 8.','<div class="metric-value">'+s.train.length+'</div><span class="smalltext">'+s.groups.train.length+' participants</span>')+card('Calibration','Separate temperature and set calibration at week 8.','<div class="metric-value">'+(s.calA.length+s.calB.length)+'</div><span class="smalltext">'+s.calA.length+' + '+s.calB.length+' distinct participants</span>')+card('Evaluation','Later windows at week 10, target at week 11.','<div class="metric-value">'+s.test.length+'</div><span class="smalltext">held-out participants</span>')+'</div>';
+}
+function caseBar(){const list=run.split.test.map(r=>'<option value="'+r.id+'" '+(r.id===caseId?'selected':'')+'>'+r.id+' · Channel '+r.channel+'</option>').join('');return '<div class="card casebar"><div class="field"><label for="case-select">Fictional cohort member</label><select class="case-control" id="case-select">'+list+'</select></div><div><span class="badge">Three-week observation window</span> <span class="badge">Forecast at week 11</span></div><button id="case-export" class="button secondary">↓ Export case JSON</button></div>';}
+function caseObj(){return E.explain(run,selected(),caseId);}
+function longitudinal(){
+ const ex=caseObj(),p=ex.person,history=p.weeks.filter(w=>w.week<=ex.entry.end),seen=history.filter(w=>w.survey!==null),latest=history.slice().reverse().find(w=>w.journalPresent),lex=E.lexicon(latest?.text||''),rows=history.map(w=>'<tr>'+cell('Week '+w.week)+cell(w.survey===null?'—':dec(w.survey,1),'numeric')+cell(w.wearable?dec(w.wearable.activity,2):'—','numeric')+cell(w.wearable?dec(w.wearable.rest,2):'—','numeric')+cell(w.wearable?pct(w.wearable.regularity):'—','numeric')+cell(w.journalPresent?'Recorded':'Unrecorded')+'</tr>');
+ return caseBar()+'<div class="grid metrics">'+metric('Observation history','10 weeks','Forecast window ends at week 10')+metric('Survey availability',pct(seen.length/history.length),'Fictional check-in records')+metric('Journal participation',pct(history.filter(w=>w.journalPresent).length/history.length),'Recorded simulated entries')+metric('Forecast probability',pct(ex.p),E.TASKS[task].labels[1])+'</div>'+
+ '<div class="grid two">'+card('Participant timeline','Survey values and journal availability through week 10.',chart('case-chart')+'<div class="legend"><span><b style="background:#087d79"></b>Check-in</span><span><b style="background:#7069b1"></b>Journal entry (%)</span></div>')+
+ card('Journal language analysis','Transparent lexicon matching on generated text.','<div class="signal"><span class="caption">'+(latest?'Fictional entry · Week '+latest.week:'Fictional journal')+'</span>'+esc(latest?.text||'Select another cohort member to explore a journal entry.')+'</div><div class="chipstrip"><div class="chip">Uplift words<b>'+lex.positive+'</b></div><div class="chip">Demand words<b>'+lex.challenge+'</b></div><div class="chip">Lexicon balance<b>'+dec(lex.balance,2)+'</b></div><div class="chip">Word count<b>'+lex.words+'</b></div></div><div class="notice-inline">Lexical signals represent word patterns in scripted entries. They support comparative computational analysis.</div>')+'</div>'+
+ card('Weekly observation record','Recorded channels are displayed through the forecast window.',table(['Week','Check-in index','Activity','Rest hours','Regularity','Journal'],rows));
+}
+function explain(){
+ const ex=caseObj(),s=ex.scenarios,m=run.models[selected()],p=ex.p,base=ex.basep,rv=Math.max(.05,...ex.attribution.map(x=>Math.abs(x.value)));
+ const att=ex.attribution.map(a=>{const width=Math.min(50,50*Math.abs(a.value)/rv),left=a.value>=0?50:50-width;return '<div class="attrib"><span>'+a.group+'</span><div class="attr-track"><i style="left:'+left+'%;width:'+width+'%;background:'+(a.value>=0?'#087d79':'#7069b1')+'"></i></div><b class="value">'+(a.value>=0?'+':'')+dec(a.value,3)+'</b></div>';}).join('');
+ const feat=E.FEATURES.map((f,i)=>'<tr>'+cell(f.group)+cell(f.name)+cell(dec(ex.entry.x[i],2)+' '+esc(f.unit),'numeric')+'</tr>');
+ const compare=s.feasible?[s.nearest,s.stable].map((r,i)=>'<tr>'+cell(i===0?'Proximity ranking':'Proximity + stability')+cell(r.group)+cell(r.donor+' / '+r.donorWindow)+cell(pct(r.p),'numeric')+cell(dec(r.distance),'numeric')+cell(pct(r.retention,0),'numeric')+'</tr>'):[];
+ return caseBar()+'<div class="grid metrics">'+metric('Forecast probability',pct(p),E.TASKS[task].labels[1])+metric('Reference probability',pct(base),'Mean training features')+metric('Prediction set',m.cal.set(p).map(y=>y===0?'A':'B').join(' · ')||'∅','A: '+E.TASKS[task].labels[0]+'; B: '+E.TASKS[task].labels[1])+metric('Scenario candidates',s.feasible,'Cross-threshold comparisons')+'</div>'+
+ '<div class="grid two">'+card('Channel attribution','Exact group Shapley calculation across three channel families.','<div class="barlist">'+att+'</div><div class="legend"><span><b style="background:#087d79"></b>Higher target probability</span><span><b style="background:#7069b1"></b>Lower target probability</span></div><div class="notice-inline">Reference '+pct(base)+' + channel contributions = forecast '+pct(p)+'.</div>')+
+ card('Fictional input snapshot','The model uses three observed weeks, ending at week 10.',table(['Channel','Feature','Value'],feat))+'</div>'+
+ card('Counterfactual scenario comparison','Whole-channel feature bundles are transferred from observed fictional training windows; two ranking rules explore alternative model outputs.',s.feasible?table(['Ranking','Channel','Donor / week','Probability','Distance','Stress retention'],compare)+'<div class="notice-inline">The comparison describes model behavior under mathematical input substitutions. Explore different fictional records and model families.</div>':'<div class="notice-inline">The current '+s.searchCount+' sampled alternatives sit within the same predicted class. Explore another fictional record or model family.</div>');
+}
+function audit(){
+ const x=run.models[selected()],m=x.metrics;const b=m.bins;
+ const groupRows=x.groups.map(g=>'<tr>'+cell('Channel '+g.channel)+cell(g.n,'numeric')+cell(pct(g.accuracy),'numeric')+cell(dec(g.macroF1),'numeric')+cell(dec(g.ece),'numeric')+cell(pct(g.coverage),'numeric')+cell(pct(g.retained),'numeric')+'</tr>');
+ return '<div class="grid metrics">'+metric('Set coverage',pct(m.coverage),'Nominal reference 90%')+metric('Mean set size',dec(m.setSize,2),'Average candidate labels')+metric('Retained share',pct(m.retained),'Singleton set + ≥ 0.70 confidence')+metric('Retained accuracy',m.retainedError===null?'—':pct(1-m.retainedError),'Conditional on fixed research rule')+'</div>'+
+ '<div class="grid two">'+card('Reliability diagram','Observed accuracy and mean confidence by confidence bin.',chart('reliability')+'<div class="legend"><span><b style="background:#087d79"></b>Observed accuracy</span><span><b style="background:#7069b1"></b>Mean confidence</span></div>')+
+ card('Calibration &amp; confusion','Separate calibration participants; held-out matrix.', '<div class="chipstrip"><div class="chip">Temperature<b>'+dec(x.temperature,2)+'</b></div><div class="chip">Set threshold<b>'+dec(x.q,3)+'</b></div><div class="chip">ECE<b>'+dec(m.ece)+'</b></div></div>'+table(['Observed / predicted','A','B'],['<tr>'+cell('A')+cell(m.cm[0][0],'numeric')+cell(m.cm[0][1],'numeric')+'</tr>','<tr>'+cell('B')+cell(m.cm[1][0],'numeric')+cell(m.cm[1][1],'numeric')+'</tr>'])+'<div class="smalltext">A: '+E.TASKS[task].labels[0]+' • B: '+E.TASKS[task].labels[1]+'</div>')+'</div>'+
+ card('Synthetic channel audit','Channel A and B have different simulated observation availability. Strata support computational comparison of model behavior.',table(['Channel','n','Accuracy','Macro F1','ECE','Set coverage','Retained share'],groupRows));
+}
+function benchmark(){
+ if(!B)return card('Research benchmark','Build the research output files to display the fixed-seed results.','');
+ const rows=B.summary.map(r=>'<tr class="'+(r.task===task&&r.profile===run.scenario&&r.model===selected()?'focus':'')+'">'+cell(r.task==='checkin'?'Check-in':'Journal')+cell(r.profile)+cell(E.MODELS[r.model])+cell(dec(r.macroF1),'numeric')+cell(dec(r.auc),'numeric')+cell(dec(r.ece),'numeric')+cell(pct(r.coverage),'numeric')+cell(dec(r.macroF1Min)+'–'+dec(r.macroF1Max),'numeric')+'</tr>');
+ const ab=B.channelSummary.filter(r=>r.task===task).map(r=>'<tr>'+cell(r.profile)+cell(labels[r.channel])+cell(dec(r.macroF1),'numeric')+cell(dec(r.auc),'numeric')+cell(dec(r.ece),'numeric')+'</tr>');
+ const sc=B.summary.filter(r=>r.task===task).map(r=>'<tr>'+cell(r.profile)+cell(E.MODELS[r.model])+cell(r.scenarioFeasible+'/'+r.scenarioCases,'numeric')+cell(dec(r.nearestDistance),'numeric')+cell(dec(r.stableDistance),'numeric')+cell(pct(r.nearestRetention),'numeric')+cell(pct(r.stableRetention),'numeric')+'</tr>');
+ return '<div class="grid metrics">'+metric('Model runs',B.modelRuns,'Five fixed seeds × four study settings')+metric('Held-out forecasts',B.heldOutPredictions,'Synthetic prediction records')+metric('Modality runs',B.ablationRuns,'Paired logistic-model settings')+metric('Scenario evaluations',B.scenarioCases,'Fixed held-out selections')+'</div>'+
+ '<div class="grid">'+card('Fixed-seed research benchmark','Executed internal simulation results. Seed means and observed F1 ranges; each run uses participant-disjoint and later-week evaluation.',table(['Outcome','Profile','Model','Macro F1','AUC','ECE','Coverage','F1 range'],rows)+'<button id="benchmark-export" class="button secondary" style="margin-top:13px">↓ Export benchmark JSON</button>')+
+ card('Modality ablation · '+E.TASKS[task].name,'Identical participant partitions, refit logistic model per feature subset.',table(['Profile','Channel','Macro F1','AUC','ECE'],ab))+
+ card('Counterfactual scenario study','Mean distance and stress retention among cases with cross-threshold alternatives.',table(['Profile','Model','Feasible','Proximity distance','Stability distance','Proximity retention','Stability retention'],sc))+'</div>';
+}
+function methods(){
+ return '<div class="grid two">'+card('Research foundation','Peer-reviewed publications guiding the research themes.','<ul class="source-list"><li><b>Artificial Intelligence for Mental Health Monitoring: A Solution for Digital Behavioral Health Care and Education—An Umbrella Review</b><p>Health Science Reports, 9(1), e71703. Research context for digital behavior monitoring, multimodal analytics and responsible evaluation.</p><a href="https://doi.org/10.1002/hsr2.71703" target="_blank" rel="noopener noreferrer">DOI: 10.1002/hsr2.71703</a></li><li><b>Artificial Intelligence in Public Health Education: A Scoping Review of Workforce Competency Development</b><p>Health Science Reports, 9(3), e72066. Research context for interactive learning, AI literacy and responsible use.</p><a href="https://doi.org/10.1002/hsr2.72066" target="_blank" rel="noopener noreferrer">DOI: 10.1002/hsr2.72066</a></li></ul>')+
+ card('Research workflow','Simulation-based design supporting transparent experiments.','<ol class="method-list"><li>Generate seeded fictional participants with twelve weekly observations.</li><li>Construct three-week survey, wearable and journal feature windows.</li><li>Separate participant groups into training, two calibration subsets and later-week evaluation.</li><li>Fit logistic regression, bootstrap forest and extra-randomized trees.</li><li>Compare probability calibration, prediction sets, channel ablation, group attribution and scenario behavior.</li><li>Export structured research records for repeatable analysis.</li></ol>')+'</div>'+
+ '<div class="grid two">'+card('Research resources','The browser edition processes generated data locally.', '<ul class="method-list"><li>Fictional generated datasets and sample observations.</li><li>Fixed-seed benchmark tables, structured outputs and source files.</li><li>Experimental protocol and technical reproducibility instructions.</li><li>Research and education scope for analytical exploration.</li></ul>')+
+ card('Signal definitions','Interpret the simulated measurement families.',table(['Channel','Features'],['<tr>'+cell('Survey')+cell('Index, change, variability, availability')+'</tr>','<tr>'+cell('Wearable')+cell('Activity, rest, regularity, availability')+'</tr>','<tr>'+cell('Journal')+cell('Lexicon balance, change, participation, length')+'</tr>']))+'</div>';
+}
+function csv(rows){if(!rows.length)return '';const keys=Object.keys(rows[0]);const e=v=>v===null||v===undefined?'':typeof v==='string'&&/[",\n]/.test(v)?'"'+v.replaceAll('"','""')+'"':String(v);return [keys.join(','),...rows.map(r=>keys.map(k=>e(r[k])).join(','))].join('\n');}
+function download(filename,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function render(){
+ if(!run)return;nav();const p=$('panel');
+ p.innerHTML=({overview,longitudinal,explain,audit,benchmark,methods})[tab]();
+ if(['longitudinal','explain'].includes(tab)){$('case-select').onchange=()=>{caseId=$('case-select').value;render();};$('case-export').onclick=()=>{const e=caseObj();download('MindHealth-fictional-case.json',JSON.stringify({scope:'Fictional research example',seed:run.seed,task,scenario:run.scenario,model:selected(),record:e.entry,probability:e.p,reference:e.basep,attribution:e.attribution,scenario_comparisons:e.scenarios,history:e.person.weeks.filter(w=>w.week<=e.entry.end).map(({latent_index,...w})=>w)},null,2),'application/json');};}
+ if(tab==='benchmark'&&B)$('benchmark-export').onclick=()=>download('MindHealth-research-benchmark.json',JSON.stringify(B,null,2),'application/json');
+ repaint();
+}
+function repaint(){
+ if(!run)return;
+ if(tab==='overview'){draw('timeline',[{values:run.timeline.map(w=>w.checkin),color:color[0]},{values:run.timeline.map(w=>w.journalRate*100),color:color[1]},{values:run.timeline.map(w=>w.wearRate*100),color:color[2]}],0,100,[0,25,50,75,100],run.timeline.map(w=>'W'+w.week));}
+ if(tab==='longitudinal'){const ws=run.people.find(p=>p.id===caseId)?.weeks.slice(0,10)||run.split.groups.test[0].weeks.slice(0,10);draw('case-chart',[{values:ws.map(w=>w.survey),color:color[0]},{values:ws.map(w=>w.journalPresent?100:0),color:color[1]}],0,100,[0,25,50,75,100],ws.map(w=>'W'+w.week));}
+ if(tab==='audit'){const bs=run.models[selected()].metrics.bins,s=bs.slice(5);draw('reliability',[{values:s.map(b=>b.accuracy===null?null:b.accuracy*100),color:color[0]},{values:s.map(b=>b.confidence===null?null:b.confidence*100),color:color[1]}],0,100,[0,25,50,75,100],['50–60','60–70','70–80','80–90','90–100']);}
+}
+function start(){
+ const current=++token,params={seed:Number($('seed').value),n:Number($('cohort').value),scenario:$('profile').value,task};
+ $('run').disabled=true;$('export').disabled=true;$('export-csv').disabled=true;$('live-status').textContent='Computing fictional longitudinal experiments…';nav();setTimeout(()=>{if(token!==current)return;try{run=E.run(params);caseId=run.split.test[0].id;$('live-status').textContent='Seed '+run.seed+' · '+run.n+' fictional participants · '+run.split.train.length+' training windows · '+(run.split.calA.length+run.split.calB.length)+' calibration windows · '+run.split.test.length+' held-out evaluations';$('export').disabled=false;$('export-csv').disabled=false;render();}catch(e){$('live-status').textContent='Choose a seed from 0 to 100000 and run again.';console.error(e);}finally{$('run').disabled=false;}},15);
+}
+document.querySelectorAll('.module').forEach(el=>el.onclick=()=>{if(task!==el.dataset.task){task=el.dataset.task;tab='overview';start();}});
+document.querySelectorAll('.nav').forEach(el=>el.onclick=()=>{tab=el.dataset.tab;render();});
+$('model').onchange=render;$('experiment-form').onsubmit=e=>{e.preventDefault();start();};
+$('export').onclick=()=>{if(run)download('MindHealth-experiment.json',JSON.stringify(E.summary(run),null,2),'application/json');};
+$('export-csv').onclick=()=>{if(run)download('MindHealth-heldout-predictions.csv',csv(Object.entries(run.models).flatMap(([model,m])=>m.predictions.map(p=>({seed:run.seed,scenario:run.scenario,task:run.task,model,...p,set:p.set.join(';')})))),'text/csv');};
+window.addEventListener('resize',repaint);start();
+})();
+
+</script>
+</body>
+</html>

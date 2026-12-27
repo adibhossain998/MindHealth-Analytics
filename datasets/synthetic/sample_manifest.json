@@ -1,0 +1,10 @@
+{
+  "generator": "src/engine.js",
+  "seed": 42,
+  "generatedSubjects": 180,
+  "exportedSubjects": 12,
+  "weeks": 12,
+  "rows": 144,
+  "scenario": "standard",
+  "note": "Entirely simulated example, no personal or patient data."
+}
