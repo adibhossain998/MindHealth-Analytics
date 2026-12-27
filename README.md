@@ -36,5 +36,4 @@ MindHealth Analytics turns fictional survey, journal and wearable observations i
 ## Research background
 The design is thematically related to the published umbrella review on AI for mental health monitoring (DOI: 10.1002/hsr2.71703), and public-health education review (DOI: 10.1002/hsr2.72066). These works inform research questions, not software training data or validation.
 
-## Documentation and citation
-Review the [methods](research/METHODS.md), [data provenance](research/DATA_PROVENANCE.md), [third-party notices](THIRD_PARTY_NOTICES.md), and [project provenance](evidence/AI_USAGE_DISCLOSURE.pdf). Confirm authorship, ownership and distribution permissions before publication. A software citation template is included; insert verified creators and the actual archive DOI after deposit. No software-specific DOI is assigned in this package.
+
