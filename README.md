@@ -1,4 +1,4 @@
-# MindHealth Analytics
+# MindHealth Analytics [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25694556.svg)](https://doi.org/10.5281/zenodo.25694556)
 
 **Offline research studio for explainable AI and longitudinal digital behavioral-health analytics.**
 
